@@ -1,0 +1,35 @@
+# Bog'liqliklar (npm install / composer install bilan tiklanadi)
+node_modules/
+vendor/
+dist/
+.turbo/
+coverage/
+.expo/
+
+# Maxfiy kalitlar va sozlamalar — HECH QACHON yuklanmaydi
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p8
+*.p12
+*.jks
+*.keystore
+uploads/
+
+# Demo video: qayta yaratiladigan oraliq fayllar
+demo-video/build/parts/
+demo-video/build/stills/
+demo-video/build/mix.wav
+demo-video/build/video.mp4
+
+# Tizim fayllari
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# AI yordamchi ichki fayllari (faqat private repoda)
+CLAUDE.md
+AGENTS.md
+.claude/

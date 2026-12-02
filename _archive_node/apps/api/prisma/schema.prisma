@@ -1,0 +1,599 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  ADMIN
+  TEACHER
+  STUDENT
+  PARENT
+}
+enum UserStatus {
+  ACTIVE
+  BLOCKED
+  INVITED
+}
+enum Relation {
+  FATHER
+  MOTHER
+  GUARDIAN
+  OTHER
+}
+enum Platform {
+  ANDROID
+  IOS
+}
+enum EnforcementMode {
+  ANDROID_DEVICE_OWNER
+  ANDROID_ACCESSIBILITY
+  IOS_MDM_SINGLE_APP
+  IOS_SCREENTIME
+  NONE
+}
+enum GroupStatus {
+  ACTIVE
+  ARCHIVED
+}
+enum LessonStatus {
+  SCHEDULED
+  LIVE
+  ENDED
+  CANCELLED
+}
+enum SessionStatus {
+  LIVE
+  ENDED
+}
+enum EndReason {
+  TEACHER
+  AUTO_SCHEDULE
+  ADMIN
+  CANCELLED
+}
+enum AttendanceStatus {
+  PRESENT
+  ABSENT
+  LATE
+}
+enum AttendanceSource {
+  QR
+  MANUAL
+  SYSTEM
+}
+enum ScanResult {
+  OK
+  EXPIRED
+  BAD_SIGNATURE
+  MALFORMED
+  NOT_IN_GROUP
+  SESSION_NOT_LIVE
+  ALREADY_LOCKED
+  RATE_LIMITED
+  DEVICE_INVALID
+}
+enum LockStatus {
+  PENDING
+  LOCKED
+  UNLOCKED
+  FAILED
+}
+enum UnlockReason {
+  LESSON_ENDED
+  TEACHER_OVERRIDE
+  ADMIN_OVERRIDE
+  TIMER_FAILSAFE
+  OFFLINE_CODE
+  DEVICE_ERROR
+}
+enum LockEventType {
+  ACK
+  HEARTBEAT
+  ESCAPE_ATTEMPT
+  ACCESSIBILITY_DISABLED
+  OVERLAY_REVOKED
+  TIME_CHANGED
+  REBOOT
+  NETWORK_LOST
+  NETWORK_RESTORED
+  UNLOCKED_LOCAL
+  FAILSAFE_TRIGGERED
+}
+enum ContactStatus {
+  PENDING_PARENT
+  APPROVED
+  REJECTED
+  REMOVED
+}
+enum GradeKind {
+  ACTIVITY
+  HOMEWORK
+  EXAM
+}
+enum HomeworkKind {
+  TEXT
+  FILE
+  TEST
+}
+enum AssignMode {
+  GROUP
+  INDIVIDUAL
+}
+enum SubmissionStatus {
+  SUBMITTED
+  LATE
+  GRADED
+  RETURNED
+}
+enum TopicStatus {
+  PLANNED
+  DONE
+  SKIPPED
+}
+enum MaterialKind {
+  NOTE
+  FILE
+  LINK
+  EXERCISE
+  TEST
+}
+enum FilePurpose {
+  AVATAR
+  MATERIAL
+  HOMEWORK
+  SUBMISSION
+  LESSON_START_PHOTO
+}
+model Center {
+  id        String   @id @default(uuid()) @db.Uuid
+  name      String
+  timezone  String   @default("Asia/Tashkent")
+  settings  Json     @default("{}")
+  createdAt DateTime @default(now())
+  users     User[]
+  groups    Group[]
+  subjects  Subject[]
+  rooms     Room[]
+}
+
+model User {
+  id           String     @id @default(uuid()) @db.Uuid
+  centerId     String     @db.Uuid
+  center       Center     @relation(fields: [centerId], references: [id])
+  role         Role
+  fullName     String
+  phone        String     @unique
+  email        String?
+  passwordHash String
+  status       UserStatus @default(ACTIVE)
+  locale       String     @default("uz")
+  lastLoginAt  DateTime?
+  deletedAt    DateTime?
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+
+  studentCode String?
+  birthDate   DateTime?
+
+  children    ParentStudent[] @relation("ParentLinks")
+  parents     ParentStudent[] @relation("StudentLinks")
+  devices     DeviceRegistration[]
+  refreshTokens RefreshToken[]
+  teachingGroups Group[] @relation("GroupTeacher")
+  memberships GroupStudent[]
+  notifications Notification[]
+  contacts    WhitelistContact[]
+
+  @@unique([centerId, studentCode])
+  @@index([centerId, role])
+}
+
+model ParentStudent {
+  parentId           String   @db.Uuid
+  studentId          String   @db.Uuid
+  relation           Relation @default(GUARDIAN)
+  isPrimary          Boolean  @default(false)
+  canApproveContacts Boolean  @default(true)
+  parent             User     @relation("ParentLinks", fields: [parentId], references: [id])
+  student            User     @relation("StudentLinks", fields: [studentId], references: [id])
+
+  @@id([parentId, studentId])
+  @@index([studentId])
+}
+
+model RefreshToken {
+  id        String    @id @default(uuid()) @db.Uuid
+  userId    String    @db.Uuid
+  user      User      @relation(fields: [userId], references: [id])
+  tokenHash String    @unique
+  deviceId  String?   @db.Uuid
+  expiresAt DateTime
+  revokedAt DateTime?
+  createdAt DateTime  @default(now())
+
+  @@index([userId])
+}
+
+model DeviceRegistration {
+  id              String          @id @default(uuid()) @db.Uuid
+  userId          String          @db.Uuid
+  user            User            @relation(fields: [userId], references: [id])
+  platform        Platform
+  deviceUid       String
+  model           String?
+  osVersion       String?
+  appVersion      String?
+  pushToken       String?
+  enforcementMode EnforcementMode @default(NONE)
+  capabilities    Json            @default("{}")
+  isManaged       Boolean         @default(false)
+  lastSeenAt      DateTime?
+  revokedAt       DateTime?
+  createdAt       DateTime        @default(now())
+  locks           LockSession[]
+
+  @@unique([userId, platform, deviceUid])
+}
+
+model Subject {
+  id       String  @id @default(uuid()) @db.Uuid
+  centerId String  @db.Uuid
+  center   Center  @relation(fields: [centerId], references: [id])
+  name     String
+  groups   Group[]
+  exams    Exam[]
+}
+
+model Room {
+  id             String  @id @default(uuid()) @db.Uuid
+  centerId       String  @db.Uuid
+  center         Center  @relation(fields: [centerId], references: [id])
+  name           String
+  capacity       Int?
+  proximityRules Json?
+  groups         Group[]
+}
+
+model Group {
+  id        String      @id @default(uuid()) @db.Uuid
+  centerId  String      @db.Uuid
+  center    Center      @relation(fields: [centerId], references: [id])
+  name      String
+  subjectId String      @db.Uuid
+  subject   Subject     @relation(fields: [subjectId], references: [id])
+  teacherId String      @db.Uuid
+  teacher   User        @relation("GroupTeacher", fields: [teacherId], references: [id])
+  roomId    String?     @db.Uuid
+  room      Room?       @relation(fields: [roomId], references: [id])
+  startsOn  DateTime?   @db.Date
+  endsOn    DateTime?   @db.Date
+  status    GroupStatus @default(ACTIVE)
+  deletedAt DateTime?
+  createdAt DateTime    @default(now())
+
+  students  GroupStudent[]
+  slots     ScheduleSlot[]
+  lessons   Lesson[]
+  topics    SyllabusTopic[]
+  materials Material[]
+  homeworks Homework[]
+  exams     Exam[]
+
+  @@index([centerId, teacherId])
+}
+
+model GroupStudent {
+  groupId   String    @db.Uuid
+  studentId String    @db.Uuid
+  joinedAt  DateTime  @default(now())
+  leftAt    DateTime?
+  group     Group     @relation(fields: [groupId], references: [id])
+  student   User      @relation(fields: [studentId], references: [id])
+
+  @@id([groupId, studentId])
+  @@index([studentId])
+}
+
+model ScheduleSlot {
+  id        String    @id @default(uuid()) @db.Uuid
+  groupId   String    @db.Uuid
+  group     Group     @relation(fields: [groupId], references: [id])
+  weekday   Int
+  startTime String
+  endTime   String
+  roomId    String?   @db.Uuid
+  validFrom DateTime  @db.Date
+  validTo   DateTime? @db.Date
+  lessons   Lesson[]
+}
+
+model Lesson {
+  id             String        @id @default(uuid()) @db.Uuid
+  centerId       String        @db.Uuid
+  groupId        String        @db.Uuid
+  group          Group         @relation(fields: [groupId], references: [id])
+  slotId         String?       @db.Uuid
+  slot           ScheduleSlot? @relation(fields: [slotId], references: [id])
+  teacherId      String        @db.Uuid
+  roomId         String?       @db.Uuid
+  plannedStartAt DateTime
+  plannedEndAt   DateTime
+  topicId        String?       @db.Uuid
+  topicTitle     String?
+  status         LessonStatus  @default(SCHEDULED)
+  session        LessonSession?
+  attendance     Attendance[]
+  createdAt      DateTime      @default(now())
+
+  @@unique([groupId, plannedStartAt])
+  @@index([centerId, plannedStartAt])
+  @@index([teacherId, plannedStartAt])
+}
+
+model Exam {
+  id          String   @id @default(uuid()) @db.Uuid
+  centerId    String   @db.Uuid
+  groupId     String   @db.Uuid
+  group       Group    @relation(fields: [groupId], references: [id])
+  subjectId   String   @db.Uuid
+  subject     Subject  @relation(fields: [subjectId], references: [id])
+  title       String
+  topics      String?
+  scheduledAt DateTime
+  durationMin Int      @default(60)
+  roomId      String?  @db.Uuid
+  maxScore    Decimal  @default(100) @db.Decimal(6, 2)
+  grades      Grade[]
+}
+
+model SyllabusTopic {
+  id          String      @id @default(uuid()) @db.Uuid
+  groupId     String      @db.Uuid
+  group       Group       @relation(fields: [groupId], references: [id])
+  orderNo     Int
+  title       String
+  description String?
+  plannedDate DateTime?   @db.Date
+  status      TopicStatus @default(PLANNED)
+  lessonId    String?     @db.Uuid
+  doneAt      DateTime?
+  materials   Material[]
+
+  @@index([groupId, orderNo])
+}
+
+model FileObject {
+  id        String      @id @default(uuid()) @db.Uuid
+  centerId  String      @db.Uuid
+  ownerId   String      @db.Uuid
+  purpose   FilePurpose
+  objectKey String
+  mime      String
+  sizeBytes Int
+  sha256    String
+  createdAt DateTime    @default(now())
+}
+
+model Material {
+  id                 String        @id @default(uuid()) @db.Uuid
+  centerId           String        @db.Uuid
+  ownerId            String        @db.Uuid
+  groupId            String?       @db.Uuid
+  group              Group?        @relation(fields: [groupId], references: [id])
+  topicId            String?       @db.Uuid
+  topic              SyllabusTopic? @relation(fields: [topicId], references: [id])
+  lessonId           String?       @db.Uuid
+  kind               MaterialKind
+  title              String
+  body               String?
+  fileId             String?       @db.Uuid
+  visibleToStudents  Boolean       @default(true)
+  visibleDuringLock  Boolean       @default(false)
+  publishedAt        DateTime      @default(now())
+}
+
+model Grade {
+  id           String    @id @default(uuid()) @db.Uuid
+  centerId     String    @db.Uuid
+  studentId    String    @db.Uuid
+  groupId      String    @db.Uuid
+  kind         GradeKind
+  score        Decimal   @db.Decimal(6, 2)
+  maxScore     Decimal   @db.Decimal(6, 2)
+  comment      String?
+  lessonId     String?   @db.Uuid
+  submissionId String?   @db.Uuid
+  examId       String?   @db.Uuid
+  exam         Exam?     @relation(fields: [examId], references: [id])
+  gradedBy     String    @db.Uuid
+  gradedAt     DateTime  @default(now())
+
+  @@index([studentId, groupId, gradedAt])
+}
+
+model Homework {
+  id          String       @id @default(uuid()) @db.Uuid
+  centerId    String       @db.Uuid
+  groupId     String       @db.Uuid
+  group       Group        @relation(fields: [groupId], references: [id])
+  lessonId    String?      @db.Uuid
+  teacherId   String       @db.Uuid
+  title       String
+  description String?
+  kind        HomeworkKind @default(TEXT)
+  dueAt       DateTime
+  maxScore    Decimal      @default(100) @db.Decimal(6, 2)
+  assignMode  AssignMode   @default(GROUP)
+  fileIds     String[]
+  publishedAt DateTime     @default(now())
+  targets     HomeworkTarget[]
+  submissions HomeworkSubmission[]
+
+  @@index([groupId, dueAt])
+}
+
+model HomeworkTarget {
+  homeworkId String   @db.Uuid
+  studentId  String   @db.Uuid
+  homework   Homework @relation(fields: [homeworkId], references: [id])
+
+  @@id([homeworkId, studentId])
+}
+
+model HomeworkSubmission {
+  id          String           @id @default(uuid()) @db.Uuid
+  homeworkId  String           @db.Uuid
+  homework    Homework         @relation(fields: [homeworkId], references: [id])
+  studentId   String           @db.Uuid
+  text        String?
+  fileIds     String[]
+  status      SubmissionStatus @default(SUBMITTED)
+  submittedAt DateTime         @default(now())
+
+  @@unique([homeworkId, studentId])
+}
+
+model LessonSession {
+  id           String        @id @default(uuid()) @db.Uuid
+  centerId     String        @db.Uuid
+  lessonId     String        @unique @db.Uuid
+  lesson       Lesson        @relation(fields: [lessonId], references: [id])
+  teacherId    String        @db.Uuid
+  status       SessionStatus @default(LIVE)
+  startedAt    DateTime
+  plannedEndAt DateTime
+  endedAt      DateTime?
+  endedBy      String?       @db.Uuid
+  endReason    EndReason?
+  lockOptions  Json          @default("{}")
+  photo        LessonStartPhoto?
+  locks        LockSession[]
+  scans        QrScanAttempt[]
+
+  @@index([status, plannedEndAt])
+}
+
+model LessonStartPhoto {
+  id               String        @id @default(uuid()) @db.Uuid
+  sessionId        String        @unique @db.Uuid
+  session          LessonSession @relation(fields: [sessionId], references: [id])
+  fileId           String        @db.Uuid
+  serverCapturedAt DateTime
+  deviceMeta       Json          @default("{}")
+  sha256           String
+  watermarkText    String
+}
+
+model Attendance {
+  id        String           @id @default(uuid()) @db.Uuid
+  lessonId  String           @db.Uuid
+  lesson    Lesson           @relation(fields: [lessonId], references: [id])
+  studentId String           @db.Uuid
+  status    AttendanceStatus
+  source    AttendanceSource
+  markedBy  String?          @db.Uuid
+  markedAt  DateTime         @default(now())
+  note      String?
+
+  @@unique([lessonId, studentId])
+  @@index([studentId])
+}
+
+model QrScanAttempt {
+  id        String        @id @default(uuid()) @db.Uuid
+  sessionId String        @db.Uuid
+  session   LessonSession @relation(fields: [sessionId], references: [id])
+  studentId String        @db.Uuid
+  deviceId  String?       @db.Uuid
+  result    ScanResult
+  ip        String?
+  createdAt DateTime      @default(now())
+
+  @@index([sessionId, studentId])
+}
+
+model LockSession {
+  id               String             @id @default(uuid()) @db.Uuid
+  sessionId        String             @db.Uuid
+  session          LessonSession      @relation(fields: [sessionId], references: [id])
+  studentId        String             @db.Uuid
+  deviceId         String             @db.Uuid
+  device           DeviceRegistration @relation(fields: [deviceId], references: [id])
+  status           LockStatus         @default(PENDING)
+  enforcementMode  EnforcementMode    @default(NONE)
+  lockedAt         DateTime?
+  plannedUnlockAt  DateTime
+  hardCapUnlockAt  DateTime
+  unlockedAt       DateTime?
+  unlockReason     UnlockReason?
+  policyHash       String?
+  overrideSecret   String
+  lastHeartbeatAt  DateTime?
+  tamperCount      Int                @default(0)
+  createdAt        DateTime           @default(now())
+  events           LockEvent[]
+
+  @@unique([sessionId, studentId])
+  @@index([studentId, status])
+}
+
+model LockEvent {
+  id               String        @id @default(uuid()) @db.Uuid
+  lockId           String        @db.Uuid
+  lock             LockSession   @relation(fields: [lockId], references: [id])
+  type             LockEventType
+  payload          Json          @default("{}")
+  deviceElapsedMs  BigInt?
+  deviceWallMs     BigInt?
+  serverReceivedAt DateTime      @default(now())
+
+  @@index([lockId, serverReceivedAt])
+}
+
+model WhitelistContact {
+  id         String        @id @default(uuid()) @db.Uuid
+  studentId  String        @db.Uuid
+  student    User          @relation(fields: [studentId], references: [id])
+  label      String
+  phoneEnc   String
+  phoneHash  String
+  isEmergency Boolean      @default(false)
+  status     ContactStatus @default(PENDING_PARENT)
+  requestedBy String       @db.Uuid
+  approvedBy String?       @db.Uuid
+  approvedAt DateTime?
+  createdAt  DateTime      @default(now())
+
+  @@unique([studentId, phoneHash])
+}
+
+model Notification {
+  id        String    @id @default(uuid()) @db.Uuid
+  userId    String    @db.Uuid
+  user      User      @relation(fields: [userId], references: [id])
+  type      String
+  title     String
+  body      String
+  data      Json      @default("{}")
+  readAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  @@index([userId, readAt, createdAt])
+}
+
+model AuditLog {
+  id         String   @id @default(uuid()) @db.Uuid
+  centerId   String   @db.Uuid
+  actorId    String?  @db.Uuid
+  action     String
+  entityType String
+  entityId   String
+  meta       Json     @default("{}")
+  createdAt  DateTime @default(now())
+
+  @@index([centerId, createdAt])
+}

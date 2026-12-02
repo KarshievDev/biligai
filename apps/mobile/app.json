@@ -1,0 +1,60 @@
+{
+  "expo": {
+    "name": "BiligAI",
+    "slug": "focus-srm-mobile",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "uz.focus.srm.mobile",
+      "infoPlist": {
+        "NSCameraUsageDescription": "Dars QR kodini skanerlash va dars boshlash rasmini olish uchun kamera ruxsati kerak."
+      }
+    },
+    "android": {
+      "package": "uz.focus.srm.mobile",
+      "adaptiveIcon": {
+        "backgroundColor": "#4338CA",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false,
+      "permissions": [
+        "android.permission.CAMERA"
+      ]
+    },
+    "plugins": [
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Dars QR kodini skanerlash va dars boshlash rasmini olish uchun kamera ruxsati kerak."
+        }
+      ],
+      "expo-secure-store",
+      [
+        "expo-audio",
+        {
+          "microphonePermission": "Guruh chatida ovozli xabar yozish uchun mikrofon ruxsati kerak."
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Guruh chatiga rasm va video yuborish uchun galereyaga ruxsat kerak.",
+          "cameraPermission": "Guruh chatiga rasm va video xabar yozish uchun kamera ruxsati kerak.",
+          "microphonePermission": "Video xabar yozish uchun mikrofon ruxsati kerak."
+        }
+      ],
+      "./modules/focus-lock/app.plugin.js",
+      "expo-video",
+      "expo-sharing",
+      "expo-asset"
+    ],
+    "web": {
+      "favicon": "./assets/favicon.png"
+    }
+  }
+}

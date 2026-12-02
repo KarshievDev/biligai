@@ -1,0 +1,519 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>BiligAI — demo video</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=block" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <div class="bg"><div class="glow g1" id="g1"></div><div class="glow g2" id="g2"></div><div class="grid"></div><div id="dots"></div></div>
+
+  <div id="scenes">
+
+  <!-- ===================== 1. INTRO ===================== -->
+  <section class="scene" id="sc-intro">
+    <div class="center">
+      <img class="big-logo" src="assets/logo.svg" data-in="#logo" data-fx="zoom" data-d="0.7" alt="">
+      <div class="big-word" data-in="#word" data-fx="up" data-d="0.6">Bilig<b>AI</b></div>
+      <div class="tagline" data-in="#word+0.3" data-fx="fade">Smart Classroom</div>
+      <div class="lead2" data-in="@n1*0.05" data-fx="up">O'quv markazlari va xususiy maktablar uchun aqlli ta'lim platformasi</div>
+      <div class="pills">
+        <div class="pill" data-in="#p1" data-fx="pop"><i data-i="layers"></i>CRM boshqaruv</div>
+        <div class="pill" data-in="#p2" data-fx="pop"><i data-i="lock"></i>Telefon fokus rejimi</div>
+        <div class="pill" data-in="#p3" data-fx="pop"><i data-i="sparkles"></i>Ovozli AI Assistent</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 2. O'QUV MARKAZI CRM ===================== -->
+  <section class="scene" id="sc-crm">
+    <div class="win" data-in="0" data-fx="rise" data-d="0.7">
+      <div class="win-bar"><i class="d r"></i><i class="d y"></i><i class="d g"></i><div class="tab"><img src="assets/logo.svg" alt="">BiligAI — Direktor paneli</div></div>
+      <div class="app">
+        <aside class="side">
+          <div class="brand"><img src="assets/logo.svg" alt=""><span>BiligAI<small>SMART CLASSROOM</small></span></div>
+          <div class="side-label">Bo'limlar</div>
+          <div class="nav on" id="crm-nav-home"><i data-i="home"></i>Bosh sahifa</div>
+          <div class="nav"><i data-i="users"></i>Foydalanuvchilar</div>
+          <div class="nav"><i data-i="layers"></i>Guruhlar</div>
+          <div class="nav" id="crm-nav-sched"><i data-i="calendar"></i>Dars jadvali</div>
+          <div class="nav"><i data-i="book"></i>Fanlar va xonalar</div>
+          <div class="nav"><i data-i="award"></i>Imtihonlar</div>
+          <div class="nav"><i data-i="book"></i>Kurslar (onlayn)</div>
+          <div class="nav"><i data-i="phone"></i>Qurilmalar</div>
+          <div class="nav"><i data-i="radio"></i>Darslar (jonli)</div>
+          <div class="nav"><i data-i="card"></i>Obuna va to'lov</div>
+          <div class="side-foot"><div class="av">AR</div><div><div class="nm">Aziz Rahimov</div><div class="rl">Direktor · Cambridge LC</div></div></div>
+        </aside>
+        <div class="ws">
+          <header class="top"><span class="crumb" id="crm-crumb">Direktor paneli</span><div class="top-r"><span class="pinfo"><i data-i="pin"></i>2 ta filial</span><span class="pinfo"><i data-i="clock"></i>Asia/Tashkent</span></div></header>
+          <main class="main">
+            <div class="view" id="crm-v1">
+              <h1 class="h" data-in="0.4" data-fx="up">Xayrli kun, Aziz!</h1>
+              <div class="sub" data-in="0.5" data-fx="up">Bugun 38 ta dars · 2 ta filial · 4 ta jonli dars hozir</div>
+              <div class="kpis">
+                <div class="card kpi" data-in="#kpi" data-fx="pop"><div class="ico c-ind"><i data-i="users"></i></div><div><div class="v" data-count="1248" data-cat="#kpi">0</div><div class="l">Faol o'quvchilar</div><div class="tr">▲ 12% shu oy</div></div></div>
+                <div class="card kpi" data-in="#kpi+0.15" data-fx="pop"><div class="ico c-sky"><i data-i="layers"></i></div><div><div class="v" data-count="64" data-cat="#kpi+0.15">0</div><div class="l">Guruhlar</div><div class="tr">▲ 5 ta yangi</div></div></div>
+                <div class="card kpi" data-in="#kpi+0.3" data-fx="pop"><div class="ico c-grn"><i data-i="check"></i></div><div><div class="v" data-count="94" data-cat="#kpi+0.3" data-suffix="%">0</div><div class="l">Davomat (hafta)</div><div class="tr">▲ 3% QR bilan</div></div></div>
+                <div class="card kpi" data-in="#kpi+0.45" data-fx="pop"><div class="ico c-amb"><i data-i="card"></i></div><div><div class="v" data-count="186" data-cat="#kpi+0.45" data-suffix=" mln">0</div><div class="l">Oylik tushum, so'm</div><div class="tr">▲ 18% o'tgan oyga</div></div></div>
+              </div>
+              <div class="row" style="margin-top:18px">
+                <div class="card" style="flex:1.2" data-in="#chart-0.2" data-fx="up">
+                  <h3><i data-i="chart"></i>Haftalik davomat</h3>
+                  <div class="bars">
+                    <div class="bar"><i data-h="74" data-gat="#chart"></i><span>Du</span></div>
+                    <div class="bar"><i data-h="88" data-gat="#chart+0.08"></i><span>Se</span></div>
+                    <div class="bar"><i data-h="80" data-gat="#chart+0.16"></i><span>Ch</span></div>
+                    <div class="bar"><i data-h="97" data-gat="#chart+0.24"></i><span>Pa</span></div>
+                    <div class="bar"><i data-h="91" data-gat="#chart+0.32"></i><span>Ju</span></div>
+                    <div class="bar"><i data-h="62" data-gat="#chart+0.40"></i><span>Sh</span></div>
+                  </div>
+                </div>
+                <div class="card" style="flex:1" data-in="#chart" data-fx="up">
+                  <h3><i data-i="trend"></i>Oylik tushum (mln so'm)</h3>
+                  <svg viewBox="0 0 400 200" style="width:100%;height:200px">
+                    <defs><linearGradient id="lg1" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#6366f1" stop-opacity=".35"/><stop offset="1" stop-color="#6366f1" stop-opacity="0"/></linearGradient></defs>
+                    <path d="M0 170 L60 150 L120 158 L180 120 L240 105 L300 70 L360 52 L400 30 L400 200 L0 200Z" fill="url(#lg1)" data-in="#chart+0.6" data-fx="fade" data-d="0.8"/>
+                    <path d="M0 170 L60 150 L120 158 L180 120 L240 105 L300 70 L360 52 L400 30" fill="none" stroke="#4f46e5" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" data-draw="#chart" data-dd="1.2"/>
+                  </svg>
+                </div>
+                <div class="card lst" style="flex:1" data-in="#chart+0.3" data-fx="up">
+                  <h3><i data-i="radio"></i>Hozir jonli</h3>
+                  <div class="it"><span class="tm">11:00</span><span class="nm2">IELTS B2 · 3-guruh<small>Dilnoza Karimova · 205</small></span><span class="badge b-live"><span class="live-dot"></span>Jonli</span></div>
+                  <div class="it"><span class="tm">11:00</span><span class="nm2">Matematika · 9-A<small>Bekzod Aliyev · 101</small></span><span class="badge b-live"><span class="live-dot"></span>Jonli</span></div>
+                  <div class="it"><span class="tm">11:30</span><span class="nm2">Python · Boshlang'ich<small>Sardor Usmonov · IT-2</small></span><span class="badge b-wait">Kutilmoqda</span></div>
+                  <div class="it"><span class="tm">12:00</span><span class="nm2">Rus tili · A2<small>Nigora Saidova · 304</small></span><span class="badge b-wait">Kutilmoqda</span></div>
+                </div>
+              </div>
+            </div>
+            <div class="view" id="crm-v2" style="opacity:0">
+              <h1 class="h">Dars jadvali</h1>
+              <div class="sub">Chilonzor filiali · 12 ta xona · 64 ta guruh</div>
+              <div class="sched" id="crm-sched"></div>
+            </div>
+          </main>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 3. XUSUSIY MAKTAB CRM ===================== -->
+  <section class="scene" id="sc-school">
+    <div class="win" data-in="0" data-fx="rise" data-d="0.7">
+      <div class="win-bar"><i class="d r"></i><i class="d y"></i><i class="d g"></i><div class="tab"><img src="assets/logo.svg" alt="">BiligAI — Xususiy maktab paneli</div></div>
+      <div class="app">
+        <aside class="side">
+          <div class="brand"><img src="assets/logo.svg" alt=""><span>BiligAI<small>XUSUSIY MAKTAB</small></span></div>
+          <div class="side-label">Bo'limlar</div>
+          <div class="nav"><i data-i="home"></i>Bosh sahifa</div>
+          <div class="nav on"><i data-i="school"></i>Sinflar</div>
+          <div class="nav"><i data-i="users"></i>O'quvchilar</div>
+          <div class="nav"><i data-i="users"></i>O'qituvchilar</div>
+          <div class="nav"><i data-i="book"></i>Fanlar</div>
+          <div class="nav"><i data-i="calendar"></i>Dars jadvali</div>
+          <div class="nav"><i data-i="clipboard"></i>Chorak baholari</div>
+          <div class="nav"><i data-i="heart"></i>Ota-onalar</div>
+          <div class="nav"><i data-i="card"></i>To'lov va shartnoma</div>
+          <div class="side-foot"><div class="av">MS</div><div><div class="nm">Malika Sobirova</div><div class="rl">Direktor · "Kelajak" maktabi</div></div></div>
+        </aside>
+        <div class="ws">
+          <header class="top">
+            <div class="seg" id="sch-seg"><div class="knob" id="sch-knob"></div><span id="sch-toggle-a">O'quv markazi</span><span id="sch-toggle-b">Xususiy maktab</span></div>
+            <div class="top-r">
+              <div class="dd" id="sch-branch"><i data-i="pin"></i><span id="sch-branch-name">Chilonzor filiali</span><i data-i="chev"></i>
+                <div class="dd-menu" id="sch-menu" style="opacity:0">
+                  <div class="hv"><i data-i="check"></i>Chilonzor filiali</div>
+                  <div id="sch-br2"><i data-i="pin"></i>Yunusobod filiali</div>
+                  <div><i data-i="pin"></i>Samarqand filiali</div>
+                  <div class="add"><i data-i="plus"></i>Yangi filial qo'shish</div>
+                </div>
+              </div>
+              <span class="pinfo"><i data-i="clock"></i>2026–2027 o'quv yili</span>
+            </div>
+          </header>
+          <main class="main">
+            <div class="view">
+              <div class="row" style="align-items:flex-start">
+                <div style="flex:1.35">
+                  <h1 class="h" data-in="0.4" data-fx="up">Sinflar</h1>
+                  <div class="sub" data-in="0.5" data-fx="up">"Kelajak" xususiy maktabi · 24 ta sinf · 612 o'quvchi · 48 o'qituvchi</div>
+                  <div class="cls" style="margin-top:18px">
+                    <div class="card cl" data-in="#classes" data-fx="pop"><div class="t">5-A</div><div class="m">26 o'quvchi · Sinf rahbari: N. Saidova</div><div class="pbar"><i style="width:91%"></i></div><div class="m" style="margin:8px 0 0">O'zlashtirish 91%</div></div>
+                    <div class="card cl" data-in="#classes+0.1" data-fx="pop"><div class="t">5-B</div><div class="m">24 o'quvchi · Sinf rahbari: A. Qodirov</div><div class="pbar"><i style="width:86%"></i></div><div class="m" style="margin:8px 0 0">O'zlashtirish 86%</div></div>
+                    <div class="card cl" data-in="#classes+0.2" data-fx="pop"><div class="t">7-A</div><div class="m">28 o'quvchi · Sinf rahbari: B. Aliyev</div><div class="pbar"><i style="width:88%"></i></div><div class="m" style="margin:8px 0 0">O'zlashtirish 88%</div></div>
+                    <div class="card cl" data-in="#classes+0.3" data-fx="pop"><div class="t">9-A</div><div class="m">25 o'quvchi · Sinf rahbari: D. Karimova</div><div class="pbar"><i style="width:94%"></i></div><div class="m" style="margin:8px 0 0">O'zlashtirish 94%</div></div>
+                    <div class="card cl" data-in="#classes+0.4" data-fx="pop"><div class="t">10-B</div><div class="m">27 o'quvchi · Sinf rahbari: S. Usmonov</div><div class="pbar"><i style="width:82%"></i></div><div class="m" style="margin:8px 0 0">O'zlashtirish 82%</div></div>
+                    <div class="card cl" data-in="#classes+0.5" data-fx="pop"><div class="t">11-A</div><div class="m">23 o'quvchi · Sinf rahbari: M. Yusupova</div><div class="pbar"><i style="width:90%"></i></div><div class="m" style="margin:8px 0 0">O'zlashtirish 90%</div></div>
+                  </div>
+                </div>
+                <div class="card" style="flex:1;margin-top:4px" data-in="#grades-0.3" data-fx="left">
+                  <h3><i data-i="clipboard"></i>II chorak baholari · 7-A · Matematika</h3>
+                  <table class="tbl">
+                    <tr><th>O'quvchi</th><th>1</th><th>2</th><th>3</th><th>4</th><th>Chorak</th></tr>
+                    <tr><td><div class="mini"><span class="av">AK</span>Azizbek K.</div></td><td><span class="g g5" data-in="#grades" data-fx="pop">5</span></td><td><span class="g g5" data-in="#grades+0.05" data-fx="pop">5</span></td><td><span class="g g4" data-in="#grades+0.1" data-fx="pop">4</span></td><td><span class="g g5" data-in="#grades+0.15" data-fx="pop">5</span></td><td><span class="g g5" data-in="#grades+0.5" data-fx="pop">5</span></td></tr>
+                    <tr><td><div class="mini"><span class="av">MS</span>Madina S.</div></td><td><span class="g g4" data-in="#grades+0.1" data-fx="pop">4</span></td><td><span class="g g5" data-in="#grades+0.15" data-fx="pop">5</span></td><td><span class="g g5" data-in="#grades+0.2" data-fx="pop">5</span></td><td><span class="g g4" data-in="#grades+0.25" data-fx="pop">4</span></td><td><span class="g g5" data-in="#grades+0.6" data-fx="pop">5</span></td></tr>
+                    <tr><td><div class="mini"><span class="av">JT</span>Jasur T.</div></td><td><span class="g g3" data-in="#grades+0.2" data-fx="pop">3</span></td><td><span class="g g4" data-in="#grades+0.25" data-fx="pop">4</span></td><td><span class="g g4" data-in="#grades+0.3" data-fx="pop">4</span></td><td><span class="g g5" data-in="#grades+0.35" data-fx="pop">5</span></td><td><span class="g g4" data-in="#grades+0.7" data-fx="pop">4</span></td></tr>
+                    <tr><td><div class="mini"><span class="av">SR</span>Sevara R.</div></td><td><span class="g g5" data-in="#grades+0.3" data-fx="pop">5</span></td><td><span class="g g5" data-in="#grades+0.35" data-fx="pop">5</span></td><td><span class="g g5" data-in="#grades+0.4" data-fx="pop">5</span></td><td><span class="g g5" data-in="#grades+0.45" data-fx="pop">5</span></td><td><span class="g g5" data-in="#grades+0.8" data-fx="pop">5</span></td></tr>
+                    <tr><td><div class="mini"><span class="av">OM</span>Otabek M.</div></td><td><span class="g g4" data-in="#grades+0.4" data-fx="pop">4</span></td><td><span class="g g3" data-in="#grades+0.45" data-fx="pop">3</span></td><td><span class="g g4" data-in="#grades+0.5" data-fx="pop">4</span></td><td><span class="g g4" data-in="#grades+0.55" data-fx="pop">4</span></td><td><span class="g g4" data-in="#grades+0.9" data-fx="pop">4</span></td></tr>
+                  </table>
+                  <div class="row" style="margin-top:14px;gap:10px"><span class="badge b-ind">O'qituvchi yuklamasi: 22 soat/hafta</span><span class="badge b-ok">Ota-onalarga yuborildi</span></div>
+                </div>
+              </div>
+            </div>
+          </main>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 4. USTOZ PROFILI ===================== -->
+  <section class="scene" id="sc-teacher">
+    <div class="win" data-in="0" data-fx="rise" data-d="0.7">
+      <div class="win-bar"><i class="d r"></i><i class="d y"></i><i class="d g"></i><div class="tab"><img src="assets/logo.svg" alt="">BiligAI — Ustoz profili</div></div>
+      <div class="app">
+        <aside class="side">
+          <div class="brand"><img src="assets/logo.svg" alt=""><span>BiligAI<small>SMART CLASSROOM</small></span></div>
+          <div class="side-label">Bo'limlar</div>
+          <div class="nav"><i data-i="calendar"></i>Bugungi darslar</div>
+          <div class="nav"><i data-i="layers"></i>Guruhlarim</div>
+          <div class="nav"><i data-i="award"></i>Imtihonlar</div>
+          <div class="nav"><i data-i="msg"></i>Guruh chatlari</div>
+          <div class="nav"><i data-i="book"></i>Kurslarim (onlayn)</div>
+          <div class="nav on"><i data-i="user"></i>Profilim</div>
+          <div class="side-foot"><div class="av" style="background:linear-gradient(135deg,#f59e0b,#ef4444)">DK</div><div><div class="nm">Dilnoza Karimova</div><div class="rl">O'qituvchi · Cambridge LC</div></div></div>
+        </aside>
+        <div class="ws">
+          <header class="top"><span class="crumb">Ustoz profili</span><div class="top-r"><span class="pinfo"><i data-i="clock"></i>Asia/Tashkent</span></div></header>
+          <main class="main">
+            <div class="view">
+              <div class="row" style="align-items:flex-start">
+                <div style="flex:1.5">
+                  <div class="hero" data-in="0.3" data-fx="up">
+                    <div class="ban"></div>
+                    <div class="body">
+                      <div class="bigav">DK</div>
+                      <div style="padding-top:12px;flex:1">
+                        <div class="nmx">Dilnoza Karimova</div>
+                        <div class="rlx">Matematika va ingliz tili o'qituvchisi · Cambridge LC</div>
+                        <div class="stars" id="t-stars"><span class="s"><i data-i="star"></i></span><span class="s"><i data-i="star"></i></span><span class="s"><i data-i="star"></i></span><span class="s"><i data-i="star"></i></span><span class="s"><i data-i="star"></i></span><b>4.9</b><small>· 312 ta baho</small></div>
+                        <div class="tags" style="margin:12px 0 0;padding:0"><span class="badge b-ind">8 yil tajriba</span><span class="badge b-ok">IELTS 8.0</span><span class="badge b-amb">Oyning eng faol ustozi</span></div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="stat4">
+                    <div class="card stat" data-in="#stats" data-fx="pop"><div class="v" data-count="6" data-cat="#stats">0</div><div class="l">Guruh</div></div>
+                    <div class="card stat" data-in="#stats+0.1" data-fx="pop"><div class="v" data-count="142" data-cat="#stats+0.1">0</div><div class="l">O'quvchi</div></div>
+                    <div class="card stat" data-in="#stats+0.2" data-fx="pop"><div class="v" data-count="96" data-cat="#stats+0.2" data-suffix="%">0</div><div class="l">Davomat</div></div>
+                    <div class="card stat" data-in="#stats+0.3" data-fx="pop"><div class="v" data-count="87" data-cat="#stats+0.3" data-suffix="%">0</div><div class="l">O'zlashtirish</div></div>
+                  </div>
+                  <div class="card" style="margin-top:18px" data-in="#stats+0.4" data-fx="up">
+                    <h3><i data-i="book"></i>Fanlar va kurslar</h3>
+                    <div class="subj"><span class="chipx c-ind">Matematika</span><span class="chipx c-sky">IELTS B2</span><span class="chipx c-grn">Ingliz tili A2</span><span class="chipx c-vio">Onlayn kurs: Kasrlar va foizlar</span><span class="chipx c-amb">Olimpiadaga tayyorlov</span></div>
+                  </div>
+                </div>
+                <div class="card lst" style="flex:1" data-in="#today-0.2" data-fx="left">
+                  <h3><i data-i="calendar"></i>Bugungi darslar</h3>
+                  <div class="it" data-in="#today" data-fx="up"><span class="tm">09:00</span><span class="nm2">Matematika · 9-A<small>101-xona · 18/19 keldi</small></span><span class="badge b-ok">Tugadi</span></div>
+                  <div class="it" data-in="#today+0.12" data-fx="up"><span class="tm">11:00</span><span class="nm2">IELTS B2 · 3-guruh<small>205-xona · 15/16 fokusda</small></span><span class="badge b-live"><span class="live-dot"></span>Jonli</span></div>
+                  <div class="it" data-in="#today+0.24" data-fx="up"><span class="tm">14:00</span><span class="nm2">Matematika · 7-B<small>103-xona</small></span><span class="badge b-wait">Kutilmoqda</span></div>
+                  <div class="it" data-in="#today+0.36" data-fx="up"><span class="tm">16:00</span><span class="nm2">Ingliz tili · A2<small>205-xona</small></span><span class="badge b-wait">Kutilmoqda</span></div>
+                  <div class="it" data-in="#today+0.48" data-fx="up"><span class="tm">18:00</span><span class="nm2">Olimpiada guruhi<small>Onlayn · 12 o'quvchi</small></span><span class="badge b-ind">Onlayn</span></div>
+                </div>
+              </div>
+            </div>
+          </main>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 5. GURUHLARIM ===================== -->
+  <section class="scene" id="sc-groups">
+    <div class="win" data-in="0" data-fx="rise" data-d="0.6">
+      <div class="win-bar"><i class="d r"></i><i class="d y"></i><i class="d g"></i><div class="tab"><img src="assets/logo.svg" alt="">BiligAI — Guruhlarim</div></div>
+      <div class="app">
+        <aside class="side">
+          <div class="brand"><img src="assets/logo.svg" alt=""><span>BiligAI<small>SMART CLASSROOM</small></span></div>
+          <div class="side-label">Bo'limlar</div>
+          <div class="nav"><i data-i="calendar"></i>Bugungi darslar</div>
+          <div class="nav on"><i data-i="layers"></i>Guruhlarim</div>
+          <div class="nav"><i data-i="award"></i>Imtihonlar</div>
+          <div class="nav"><i data-i="msg"></i>Guruh chatlari</div>
+          <div class="nav"><i data-i="book"></i>Kurslarim (onlayn)</div>
+          <div class="nav"><i data-i="user"></i>Profilim</div>
+          <div class="side-foot"><div class="av" style="background:linear-gradient(135deg,#f59e0b,#ef4444)">DK</div><div><div class="nm">Dilnoza Karimova</div><div class="rl">O'qituvchi · Cambridge LC</div></div></div>
+        </aside>
+        <div class="ws">
+          <header class="top"><span class="crumb" id="grp-crumb">Guruhlarim</span><div class="top-r"><span class="pinfo"><i data-i="layers"></i>6 ta guruh · 142 o'quvchi</span></div></header>
+          <main class="main">
+            <div class="view" id="grp-v1">
+              <h1 class="h">Guruhlarim</h1>
+              <div class="sub">Har bir guruh: o'quvchilar, davomat, baholar, vazifalar va chat</div>
+              <div class="grps">
+                <div class="card grp" id="grp-target" data-in="#cards" data-fx="pop"><i class="stripe" style="background:#4f46e5"></i><div class="gn">IELTS B2 · 3-guruh</div><div class="gm"><span><i data-i="calendar"></i>Du·Ch·Ju 11:00</span><span><i data-i="users"></i>16</span></div><div class="pbar"><i style="width:94%"></i></div><div class="sub" style="font-size:13px;margin-top:8px">Davomat 94% · Mavzu 14/24</div></div>
+                <div class="card grp" data-in="#cards+0.08" data-fx="pop"><i class="stripe" style="background:#0ea5e9"></i><div class="gn">Matematika · 9-A</div><div class="gm"><span><i data-i="calendar"></i>Se·Pa·Sh 09:00</span><span><i data-i="users"></i>19</span></div><div class="pbar"><i style="width:91%"></i></div><div class="sub" style="font-size:13px;margin-top:8px">Davomat 91% · Mavzu 18/30</div></div>
+                <div class="card grp" data-in="#cards+0.16" data-fx="pop"><i class="stripe" style="background:#10b981"></i><div class="gn">Ingliz tili · A2</div><div class="gm"><span><i data-i="calendar"></i>Du·Ch·Ju 16:00</span><span><i data-i="users"></i>14</span></div><div class="pbar"><i style="width:88%"></i></div><div class="sub" style="font-size:13px;margin-top:8px">Davomat 88% · Mavzu 9/20</div></div>
+                <div class="card grp" data-in="#cards+0.24" data-fx="pop"><i class="stripe" style="background:#f59e0b"></i><div class="gn">Matematika · 7-B</div><div class="gm"><span><i data-i="calendar"></i>Du·Ch 14:00</span><span><i data-i="users"></i>22</span></div><div class="pbar"><i style="width:90%"></i></div><div class="sub" style="font-size:13px;margin-top:8px">Davomat 90% · Mavzu 12/28</div></div>
+                <div class="card grp" data-in="#cards+0.32" data-fx="pop"><i class="stripe" style="background:#ec4899"></i><div class="gn">Olimpiada guruhi</div><div class="gm"><span><i data-i="calendar"></i>Sh 18:00</span><span><i data-i="users"></i>12</span></div><div class="pbar"><i style="width:97%"></i></div><div class="sub" style="font-size:13px;margin-top:8px">Davomat 97% · Mavzu 6/12</div></div>
+                <div class="card grp" data-in="#cards+0.40" data-fx="pop"><i class="stripe" style="background:#8b5cf6"></i><div class="gn">IELTS B1 · 1-guruh</div><div class="gm"><span><i data-i="calendar"></i>Se·Pa 16:00</span><span><i data-i="users"></i>15</span></div><div class="pbar"><i style="width:85%"></i></div><div class="sub" style="font-size:13px;margin-top:8px">Davomat 85% · Mavzu 4/24</div></div>
+              </div>
+            </div>
+            <div class="view" id="grp-v2" style="opacity:0">
+              <h1 class="h">IELTS B2 · 3-guruh</h1>
+              <div class="sub">Du·Ch·Ju 11:00 · 205-xona · 16 o'quvchi</div>
+              <div class="tabs"><span class="on">O'quvchilar</span><span>Mavzular</span><span>Baholar</span><span>Uyga vazifa</span><span>Chat</span></div>
+              <div class="row" style="align-items:flex-start">
+                <div class="card" style="flex:1.6">
+                  <table class="tbl">
+                    <tr><th>O'quvchi</th><th>Davomat</th><th>O'rtacha baho</th><th>Vazifa</th><th>Holat</th></tr>
+                    <tr data-in="#detail+0.1" data-fx="up"><td><div class="mini"><span class="av">JT</span>Jasur Toshmatov</div></td><td>96%</td><td>4.6</td><td>12/12</td><td><span class="badge b-ok">A'lo</span></td></tr>
+                    <tr data-in="#detail+0.18" data-fx="up"><td><div class="mini"><span class="av">SR</span>Sevara Rahimova</div></td><td>100%</td><td>4.9</td><td>12/12</td><td><span class="badge b-ok">A'lo</span></td></tr>
+                    <tr data-in="#detail+0.26" data-fx="up"><td><div class="mini"><span class="av">OM</span>Otabek Mirzayev</div></td><td>88%</td><td>4.1</td><td>10/12</td><td><span class="badge b-ind">Yaxshi</span></td></tr>
+                    <tr data-in="#detail+0.34" data-fx="up"><td><div class="mini"><span class="av">MN</span>Madina Nazarova</div></td><td>92%</td><td>4.4</td><td>11/12</td><td><span class="badge b-ind">Yaxshi</span></td></tr>
+                    <tr data-in="#detail+0.42" data-fx="up"><td><div class="mini"><span class="av">BX</span>Bobur Xolmatov</div></td><td>71%</td><td>3.5</td><td>7/12</td><td><span class="badge b-amb">E'tibor kerak</span></td></tr>
+                    <tr data-in="#detail+0.5" data-fx="up"><td><div class="mini"><span class="av">LA</span>Laylo Akramova</div></td><td>94%</td><td>4.7</td><td>12/12</td><td><span class="badge b-ok">A'lo</span></td></tr>
+                  </table>
+                </div>
+                <div style="flex:1;display:flex;flex-direction:column;gap:16px">
+                  <div class="card" data-in="#detail+0.3" data-fx="left" style="display:flex;gap:18px;align-items:center">
+                    <div class="ring"><svg width="120" height="120"><circle cx="60" cy="60" r="50" stroke="#eef2ff" stroke-width="12" fill="none"/><circle id="grp-ring" cx="60" cy="60" r="50" stroke="#4f46e5" stroke-width="12" fill="none" stroke-linecap="round" stroke-dasharray="314" stroke-dashoffset="314"/></svg><div class="rv">14/24</div></div>
+                    <div><b style="font-size:17px">Mavzular rejasi</b><div class="sub">Keyingi: Writing Task 2</div><div class="sub">Uyga vazifa: 12/16 topshirdi</div></div>
+                  </div>
+                  <div class="card" data-in="#detail+0.45" data-fx="left">
+                    <h3><i data-i="msg"></i>Guruh chati</h3>
+                    <div class="bub out"><small>Siz</small>Ertangi darsga Unit 7 ni takrorlang</div>
+                    <div class="bub in" data-in="#chat" data-fx="pop"><small>Jasur T.</small>Ustoz, vazifani yubordim ✅</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </main>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 6. JONLI DARS + FOKUS ===================== -->
+  <section class="scene" id="sc-lesson">
+    <div class="win" style="left:90px;width:1060px" data-in="0" data-fx="rise" data-d="0.6">
+      <div class="win-bar"><i class="d r"></i><i class="d y"></i><i class="d g"></i><div class="tab"><img src="assets/logo.svg" alt="">BiligAI — Jonli dars</div></div>
+      <div style="padding:24px 28px;height:calc(100% - 44px);position:relative">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <div><h1 class="h"><span class="live-dot" style="width:14px;height:14px"></span>Jonli dars · IELTS B2 · 3-guruh</h1><div class="sub">Dilnoza Karimova · 205-xona · Server vaqti: <b id="ls-time">14:00:07</b></div></div>
+          <span class="badge b-live" style="font-size:15px;padding:8px 16px">Tugashiga: <span id="ls-left">1:19:53</span></span>
+        </div>
+        <div class="row" style="margin-top:20px;align-items:flex-start">
+          <div style="width:380px">
+            <div class="photo" data-in="#shutter-0.1" data-fx="fade" data-d="0.2">
+              <svg viewBox="0 0 380 150" style="width:100%;height:100%"><rect width="380" height="150" fill="#cbd5e1"/><rect y="0" width="380" height="60" fill="#e2e8f0"/><rect x="130" y="12" width="120" height="44" rx="4" fill="#334155"/><g fill="#475569"><circle cx="50" cy="88" r="13"/><circle cx="120" cy="84" r="13"/><circle cx="190" cy="88" r="13"/><circle cx="260" cy="84" r="13"/><circle cx="330" cy="88" r="13"/><circle cx="80" cy="118" r="15"/><circle cx="160" cy="116" r="15"/><circle cx="240" cy="118" r="15"/><circle cx="320" cy="116" r="15"/></g><g fill="#94a3b8"><rect x="20" y="98" width="340" height="8" rx="3"/><rect x="10" y="130" width="360" height="10" rx="3"/></g></svg>
+              <div class="wm">D. Karimova · IELTS B2 · 14:00:07 (server) · jonli rasm ✓</div>
+              <div class="flash" id="ls-flash"></div>
+            </div>
+            <div class="row" style="margin-top:22px;justify-content:center"><div class="qrbox" data-in="#qr" data-fx="zoom"><div id="ls-qr"></div><div class="qring"><svg width="72" height="72"><circle cx="36" cy="36" r="30" stroke="#eef2ff" stroke-width="7" fill="none"/><circle id="ls-qring" cx="36" cy="36" r="30" stroke="#4f46e5" stroke-width="7" fill="none" stroke-linecap="round" stroke-dasharray="188.5"/></svg><b id="ls-qn">20</b></div></div></div>
+            <div class="sub" style="text-align:center;margin-top:12px;font-weight:700">QR har 20 soniyada yangilanadi · HMAC himoyasi</div>
+          </div>
+          <div class="card" style="flex:1">
+            <h3><i data-i="users"></i>Davomat va fokus <span class="badge b-ok" style="margin-left:auto">Keldi: <span id="ls-cnt">0</span>/16</span></h3>
+            <div class="lst" id="ls-list"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- o'quvchi telefoni -->
+    <div class="phone" id="ph-student" style="left:1190px;top:150px" data-in="0.3" data-fx="right">
+      <div class="scr">
+        <div class="notch"></div>
+        <div class="pst" id="ps-st"><span>14:02</span><span>●●● 5G</span></div>
+        <div class="pview" id="pv-home">
+          <div class="phead"><div class="s1">Salom, Jasur!</div><div class="s2">Bugungi dars</div></div>
+          <div class="pc"><div class="ttl"><i data-i="radio"></i>IELTS B2 · 3-guruh</div><div class="ln"><span>205-xona · 14:00</span><span class="badge b-live">Jonli</span></div></div>
+          <div class="pbtn"><i data-i="qr"></i>QR skanerlab qo'shilish</div>
+          <div class="pc"><div class="ttl"><i data-i="shield"></i>Fokus rejimi</div><div class="ln">Skanerdan so'ng telefon dars tugaguncha fokusda bo'ladi. Favqulodda qo'ng'iroqlar ochiq.</div></div>
+        </div>
+        <div class="pview cam" id="pv-cam" style="opacity:0">
+          <div class="frame"><i style="left:0;top:0;border-right:0;border-bottom:0;border-radius:14px 0 0 0"></i><i style="right:0;top:0;border-left:0;border-bottom:0;border-radius:0 14px 0 0"></i><i style="left:0;bottom:0;border-right:0;border-top:0;border-radius:0 0 0 14px"></i><i style="right:0;bottom:0;border-left:0;border-top:0;border-radius:0 0 14px 0"></i>
+            <div id="cam-qr" style="position:absolute;inset:26px;background:#fff;border-radius:8px;padding:8px"></div>
+            <div class="scanl" id="cam-line"></div>
+          </div>
+          <div class="hint">QR kodni ramkaga to'g'rilang</div>
+        </div>
+        <div class="pview" id="pv-ok" style="opacity:0;padding-top:0">
+          <div class="okv"><div class="okc"><i data-i="check"></i></div><div style="font-size:26px;font-weight:800;margin-top:24px">Davomat: Keldi</div><div class="sub" style="font-size:16px">IELTS B2 · 14:02 · server vaqti</div><div class="sub" style="margin-top:16px;font-size:15px">Fokus rejimi yoqilmoqda…</div></div>
+        </div>
+        <div class="pview" id="pv-lock" style="opacity:0;padding-top:0">
+          <div class="lockv"><div class="lk"><i data-i="lock"></i></div><div class="t1">Fokus rejimi</div><div class="t2">IELTS B2 · 205-xona</div><div class="cd" id="lk-cd">1:19:58</div><div class="t3">Dars tugagach telefon avtomatik ochiladi</div>
+            <div class="allow"><span><i data-i="phonecall"></i>112</span><span><i data-i="heart"></i>Onam</span><span><i data-i="heart"></i>Otam</span></div></div>
+        </div>
+      </div>
+    </div>
+    <!-- ota-ona telefoni -->
+    <div class="phone" id="ph-parent" style="left:1570px;top:260px;width:310px;height:640px;opacity:0">
+      <div class="scr wall">
+        <div class="notch"></div>
+        <div class="pst" style="color:#fff"><span>14:02</span><span>●●● 4G</span></div>
+        <div class="clock">14:02</div><div class="date">Seshanba, 2-dekabr</div>
+        <div class="notif" id="pp-notif"><div class="nh"><img src="assets/logo.svg" alt="">BILIGAI · hozir</div><div class="nb">Jasur darsga keldi (IELTS B2, 14:02). Telefoni dars tugaguncha fokus rejimida.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 7. DARSXONAM ===================== -->
+  <section class="scene" id="sc-darsxona">
+    <div class="phone" style="left:330px;top:140px;width:400px;height:800px" data-in="0" data-fx="up" data-d="0.6">
+      <div class="scr">
+        <div class="notch"></div>
+        <div class="pst"><span>18:40</span><span>●●● 5G</span></div>
+        <div class="pview">
+          <div class="phead" style="padding-bottom:22px"><div class="s1">Salom, Jasur 👋</div><div class="s2">Darsxonam</div><div class="s1" style="margin-top:6px">🔥 12 kunlik o'qish seriyasi</div></div>
+          <div class="pc" data-in="#c1" data-fx="pop"><div class="ttl"><i data-i="layers"></i>Mening guruhlarim</div><div class="ln"><span>IELTS B2 · Cambridge LC</span><span class="badge b-live">Bugun 14:00</span></div><div class="ln"><span>Matematika · "Kelajak" maktabi</span><span class="badge b-wait">Ertaga</span></div></div>
+          <div class="pc" data-in="#c2" data-fx="pop"><div class="ttl"><i data-i="file"></i>Uyga vazifalar</div><div class="ln"><span>Writing Task 2 essay</span><span class="badge b-amb">Ertagacha</span></div><div class="ln"><span>Kasrlar: 10 ta misol</span><span class="badge b-ok">Topshirildi</span></div></div>
+          <div class="pc" data-in="#c3" data-fx="pop"><div class="ttl"><i data-i="award"></i>Imtihonlar va baholar</div><div class="ln"><span>IELTS Mock · Yakshanba 10:00</span><span class="badge b-ind">2 kun</span></div><div class="ln"><span>O'rtacha baho</span><b style="color:#047857">4.6</b></div></div>
+          <div class="pc" data-in="#c4" data-fx="pop"><div class="ttl"><i data-i="book"></i>Onlayn kurslarim</div><div class="ln"><span>Matematika: kasrlar va foizlar</span><b>62%</b></div><div class="pbar" style="margin-top:8px"><i style="width:62%"></i></div></div>
+          <div class="tabbar"><div class="on"><i data-i="home"></i>Darsxonam</div><div><i data-i="book"></i>Kurslar</div><div><i data-i="sparkles"></i>AI</div><div><i data-i="msg"></i>Chat</div><div><i data-i="user"></i>Profil</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="callouts">
+      <div class="co" data-in="#c1" data-fx="left"><div class="ci"><i data-i="layers"></i></div><div><div class="ct">Barcha markazlar — bitta ilovada</div><div class="cs">O'quv markazi va maktab guruhlari bir joyda</div></div></div>
+      <div class="co" data-in="#c2" data-fx="left"><div class="ci"><i data-i="file"></i></div><div><div class="ct">Vazifa va baholar</div><div class="cs">Muddatlar, topshirish va ustoz izohi</div></div></div>
+      <div class="co" data-in="#c3" data-fx="left"><div class="ci"><i data-i="award"></i></div><div><div class="ct">Onlayn imtihonlar</div><div class="cs">Vaqtli test, avtomatik baholash, tahlil</div></div></div>
+      <div class="co" data-in="#c4" data-fx="left"><div class="ci"><i data-i="book"></i></div><div><div class="ct">Onlayn kurslar</div><div class="cs">O'z darajangizda, o'z tempingizda</div></div></div>
+    </div>
+  </section>
+
+  <!-- ===================== 8. KURSLAR ===================== -->
+  <section class="scene" id="sc-courses">
+    <div class="win" data-in="0" data-fx="rise" data-d="0.6">
+      <div class="win-bar"><i class="d r"></i><i class="d y"></i><i class="d g"></i><div class="tab"><img src="assets/logo.svg" alt="">BiligAI — Kurslar katalogi</div></div>
+      <div style="position:relative;height:calc(100% - 44px);padding:26px 34px">
+        <div id="crs-v1">
+          <div style="display:flex;justify-content:space-between;align-items:center"><div><h1 class="h">Kurslar katalogi</h1><div class="sub">Markazlar va mustaqil ustozlarning 240+ onlayn kursi</div></div><div class="search"><i data-i="search"></i>Kurs qidirish…</div></div>
+          <div class="cats"><span class="on">Hammasi</span><span>Matematika</span><span>Ingliz tili</span><span>IT va dasturlash</span><span>Fizika</span><span>Tarix</span><span>Bepul</span></div>
+          <div class="crs">
+            <div class="card cc" id="crs-target" data-in="0.3" data-fx="pop"><div class="cov" style="background:linear-gradient(135deg,#4f46e5,#7c3aed)"><span class="lv">Daraja testi bilan</span><i data-i="calc"></i></div><div class="cb"><div class="ct">Matematika: kasrlar va foizlar</div><div class="cm"><span>D. Karimova · 24 dars</span><span>★ 4.9</span></div><div class="cm"><span>1 860 o'quvchi</span><span class="pr">Bepul</span></div></div></div>
+            <div class="card cc" data-in="0.38" data-fx="pop"><div class="cov" style="background:linear-gradient(135deg,#0ea5e9,#22d3ee)"><span class="lv">B1 → B2</span><i data-i="globe"></i></div><div class="cb"><div class="ct">IELTS 6.5+ intensiv</div><div class="cm"><span>Cambridge LC · 36 dars</span><span>★ 4.8</span></div><div class="cm"><span>940 o'quvchi</span><span class="pr" style="color:#0f172a">249 000 so'm</span></div></div></div>
+            <div class="card cc" data-in="0.46" data-fx="pop"><div class="cov" style="background:linear-gradient(135deg,#10b981,#059669)"><span class="lv">Boshlang'ich</span><i data-i="code"></i></div><div class="cb"><div class="ct">Python: noldan loyihagacha</div><div class="cm"><span>S. Usmonov · 40 dars</span><span>★ 4.9</span></div><div class="cm"><span>2 310 o'quvchi</span><span class="pr" style="color:#0f172a">199 000 so'm</span></div></div></div>
+            <div class="card cc" data-in="0.54" data-fx="pop"><div class="cov" style="background:linear-gradient(135deg,#f59e0b,#ef4444)"><span class="lv">O'rta</span><i data-i="atom"></i></div><div class="cb"><div class="ct">Fizika: mexanika asoslari</div><div class="cm"><span>B. Aliyev · 20 dars</span><span>★ 4.7</span></div><div class="cm"><span>610 o'quvchi</span><span class="pr">Bepul</span></div></div></div>
+            <div class="card cc" data-in="0.62" data-fx="pop"><div class="cov" style="background:linear-gradient(135deg,#ec4899,#8b5cf6)"><span class="lv">A1 → A2</span><i data-i="globe"></i></div><div class="cb"><div class="ct">Rus tili: so'zlashuv</div><div class="cm"><span>N. Saidova · 28 dars</span><span>★ 4.8</span></div><div class="cm"><span>1 120 o'quvchi</span><span class="pr" style="color:#0f172a">149 000 so'm</span></div></div></div>
+            <div class="card cc" data-in="0.7" data-fx="pop"><div class="cov" style="background:linear-gradient(135deg,#334155,#0f172a)"><span class="lv">Abituriyent</span><i data-i="book"></i></div><div class="cb"><div class="ct">O'zbekiston tarixi: DTM</div><div class="cm"><span>M. Yusupova · 32 dars</span><span>★ 4.8</span></div><div class="cm"><span>780 o'quvchi</span><span class="pr">Bepul</span></div></div></div>
+          </div>
+        </div>
+        <div id="crs-v2" style="position:absolute;inset:26px 34px;opacity:0">
+          <div class="row" style="align-items:flex-start">
+            <div style="flex:1">
+              <span class="badge b-ind">Darajangiz: O'rta · 68%</span>
+              <h1 class="h" style="margin-top:10px">Matematika: kasrlar va foizlar</h1>
+              <div class="sub">Darslar darajangizga moslab tanlandi · har bir dars topshirig'idan o'tsangiz keyingisi ochiladi</div>
+              <div class="lessons" style="margin-top:18px">
+                <div class="ls done" data-in="#lessons" data-fx="up"><span class="n"><i data-i="check"></i></span><div>1. Kasr nima?<small>Topshiriq: 100%</small></div></div>
+                <div class="ls done" data-in="#lessons+0.08" data-fx="up"><span class="n"><i data-i="check"></i></span><div>2. Kasrlarni taqqoslash<small>Topshiriq: 90%</small></div></div>
+                <div class="ls lock" id="crs-l3" data-in="#lessons+0.16" data-fx="up"><span class="n" id="crs-l3n"><i data-i="lock"></i></span><div>3. Kasrlarni qo'shish va ayirish<small id="crs-l3s">Oldingi dars topshirig'idan keyin ochiladi</small></div></div>
+                <div class="ls lock" data-in="#lessons+0.24" data-fx="up"><span class="n"><i data-i="lock"></i></span><div>4. Kasrlarni ko'paytirish<small>Yopiq</small></div></div>
+                <div class="ls lock" data-in="#lessons+0.32" data-fx="up"><span class="n"><i data-i="lock"></i></span><div>5. Foiz tushunchasi<small>Yopiq</small></div></div>
+              </div>
+            </div>
+            <div class="card" style="width:400px" data-in="#lessons+0.2" data-fx="left">
+              <h3><i data-i="sparkles"></i>AI Assistent bilan o'rganing</h3>
+              <div class="sub">Har bir darsda tushunmagan joyingizni ovoz bilan so'rang — AI tushuntiradi, misol beradi va tekshiradi.</div>
+              <div class="pbtn" style="margin:16px 0 0"><i data-i="mic"></i>AI bilan darsni boshlash</div>
+            </div>
+          </div>
+        </div>
+        <div class="modal-bg" id="crs-modal" style="opacity:0">
+          <div class="modal">
+            <div class="qstep" id="crs-q1">
+              <div class="mh">Daraja testi · 1/8</div><div class="q">3/4 + 1/4 = ?</div>
+              <div class="opt">A) 4/8</div><div class="opt" id="q1-opt">B) 1</div><div class="opt">C) 3/16</div>
+            </div>
+            <div class="qstep" id="crs-q2" style="opacity:0">
+              <div class="mh">Daraja testi · 2/8</div><div class="q">Qaysi kasr katta: 2/3 yoki 3/5?</div>
+              <div class="opt" id="q2-opt">A) 2/3</div><div class="opt">B) 3/5</div><div class="opt">C) Teng</div>
+            </div>
+            <div class="qstep res" id="crs-res" style="opacity:0">
+              <div class="mh">Natija</div>
+              <div class="ring" style="margin:16px auto 0;width:150px;height:150px"><svg width="150" height="150"><circle cx="75" cy="75" r="62" stroke="#eef2ff" stroke-width="14" fill="none"/><circle id="crs-ring" cx="75" cy="75" r="62" stroke="#10b981" stroke-width="14" fill="none" stroke-linecap="round" stroke-dasharray="389.6" stroke-dashoffset="389.6"/></svg><div class="rv" style="font-size:34px" id="crs-pct">0%</div></div>
+              <div class="q" style="margin:14px 0 4px">Darajangiz: O'rta</div>
+              <div class="sub">Darslar shu darajaga moslab ochiladi</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 9. AI ASSISTENT ===================== -->
+  <section class="scene" id="sc-ai">
+    <div class="win" style="left:120px;width:1680px" data-in="0" data-fx="rise" data-d="0.6">
+      <div class="win-bar"><i class="d r"></i><i class="d y"></i><i class="d g"></i><div class="tab"><img src="assets/logo.svg" alt="">3-dars: Kasrlarni qo'shish — AI Assistent</div></div>
+      <div class="ai-wrap" style="height:calc(100% - 44px)">
+        <div class="ai-lesson">
+          <span class="badge b-ind" style="align-self:flex-start">Matematika: kasrlar va foizlar · 3-dars</span>
+          <h1 class="h" style="margin-top:10px">Kasrlarni qo'shish</h1>
+          <div class="lesson-vid">
+            <div class="eq"><span class="fr">1<i></i>2</span>+<span class="fr">1<i></i>3</span>=<span id="ai-eqr" style="color:#94a3b8">?</span></div>
+            <div class="fbars">
+              <div class="fbar" id="fb1" style="opacity:.25"><div class="lab">1/2 = 3/6</div><div class="cells" id="fb1c"></div></div>
+              <div class="fbar" id="fb2" style="opacity:.25"><div class="lab">1/3 = 2/6</div><div class="cells" id="fb2c"></div></div>
+              <div class="fbar" id="fb3" style="opacity:.25"><div class="lab">Jami</div><div class="cells" id="fb3c"></div></div>
+            </div>
+            <div class="answ" id="ai-ans" style="opacity:0">1/2 + 1/3 = 3/6 + 2/6 = 5/6 ✓</div>
+          </div>
+        </div>
+        <div class="ai-panel">
+          <div class="ai-head"><div class="orb" id="ai-orb"></div><div><div class="an">BiligAI Assistent</div><div class="as"><i></i><span id="ai-st">Ovozli rejim · tayyor</span></div></div></div>
+          <div class="chat" id="ai-chat">
+            <div class="msg ai"><div class="mw"><i data-i="sparkles"></i>AI Assistent</div>Salom, Jasur! Darsda tushunmagan joyingiz bo'lsa, mikrofonni bosib so'rang — eshitaman va tushuntiraman.</div>
+            <div class="msg me" id="m-s1" style="display:none"><div class="mw"><i data-i="mic"></i>Siz (ovozli)</div><span></span></div>
+            <div class="msg ai" id="m-a1" style="display:none"><div class="mw"><i data-i="volume"></i>AI Assistent</div><span></span></div>
+            <div class="msg me" id="m-s2" style="display:none"><div class="mw"><i data-i="mic"></i>Siz (ovozli)</div><span></span></div>
+            <div class="msg ai" id="m-a2" style="display:none"><div class="mw"><i data-i="volume"></i>AI Assistent</div><span></span></div>
+          </div>
+          <div class="ai-foot"><div class="mic" id="ai-mic"><span class="pr" id="mic-p1" style="opacity:0"></span><span class="pr" id="mic-p2" style="opacity:0"></span><i data-i="mic"></i></div><div class="wave" id="ai-wave"></div><div class="ai-state" id="ai-state">Bosing va gapiring</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 10. IMKONIYATLAR ===================== -->
+  <section class="scene" id="sc-features">
+    <div class="ftitle" data-in="0" data-fx="up">Barcha imkoniyatlar — <b>bitta platformada</b></div>
+    <div class="fgrid">
+      <div class="fc" data-in="#f" data-fx="pop"><div class="fi c-ind"><i data-i="qr"></i></div><div class="ft">QR davomat</div><div class="fs">20 soniyalik dinamik QR, avtomatik davomat</div></div>
+      <div class="fc" data-in="#f+0.35" data-fx="pop"><div class="fi c-vio"><i data-i="lock"></i></div><div class="ft">Telefon fokus rejimi</div><div class="fs">Dars davomida chalg'ituvchi ilovalar yopiq</div></div>
+      <div class="fc" data-in="#f+0.7" data-fx="pop"><div class="fi c-amb"><i data-i="award"></i></div><div class="ft">Onlayn imtihonlar</div><div class="fs">Vaqtli test, avtomatik baholash va tahlil</div></div>
+      <div class="fc" data-in="#f+1.05" data-fx="pop"><div class="fi c-pnk"><i data-i="sparkles"></i></div><div class="ft">Ovozli AI Assistent</div><div class="fs">Eshitadi, gapiradi, tushuntiradi</div></div>
+      <div class="fc" data-in="#f+1.4" data-fx="pop"><div class="fi c-grn"><i data-i="heart"></i></div><div class="ft">Ota-ona nazorati</div><div class="fs">Davomat, baho va bildirishnomalar</div></div>
+      <div class="fc" data-in="#f+1.75" data-fx="pop"><div class="fi c-sky"><i data-i="msg"></i></div><div class="ft">Guruh chati</div><div class="fs">Ustoz va o'quvchilar bir joyda</div></div>
+      <div class="fc" data-in="#f+2.1" data-fx="pop"><div class="fi c-amb"><i data-i="card"></i></div><div class="ft">Obuna va to'lovlar</div><div class="fs">Tariflar, 14 kunlik sinov, hisobotlar</div></div>
+      <div class="fc" data-in="#f+2.45" data-fx="pop"><div class="fi c-ind"><i data-i="phone"></i></div><div class="ft">Android va iOS</div><div class="fs">Barcha rollar uchun mobil ilova</div></div>
+    </div>
+  </section>
+
+  <!-- ===================== 11. OUTRO ===================== -->
+  <section class="scene" id="sc-outro">
+    <div class="center">
+      <img class="big-logo" src="assets/logo.svg" data-in="#logo" data-fx="zoom" data-d="0.7" alt="">
+      <div class="big-word" data-in="#logo+0.3" data-fx="up">Bilig<b>AI</b></div>
+      <div class="lead2" data-in="#logo+0.6" data-fx="up">Diqqat darsda — bilim doim yoningizda</div>
+      <div class="cta" data-in="#cta" data-fx="pop">14 kunlik bepul sinov</div>
+      <div class="who" data-in="#cta+0.4" data-fx="fade"><span>O'quv markazlari</span><span>Xususiy maktablar</span><span>Ustozlar</span><span>O'quvchilar</span><span>Ota-onalar</span></div>
+    </div>
+  </section>
+
+  </div>
+
+  <div id="hud"><div class="hud-logo" id="hudLogo"><img src="assets/logo.svg" alt=""><span>Bilig<b>AI</b></span></div><div id="chip"><span id="chipNum">01</span><span id="chipTxt"></span></div></div>
+  <div id="subs"><div id="subBox"><span id="subWho"></span><span id="subTxt"></span></div></div>
+  <div id="prog"><div id="progBar"></div></div>
+  <div id="ripple"></div>
+  <svg id="cursor" viewBox="0 0 24 24"><path d="M4 2 L4 20 L9 15.5 L12.5 22.5 L15.5 21 L12 14 L19 14 Z" fill="#fff" stroke="#0f172a" stroke-width="1.4" stroke-linejoin="round"/></svg>
+</div>
+<script src="build/timeline.js"></script>
+<script src="timeexpr.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

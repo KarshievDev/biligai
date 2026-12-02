@@ -1,0 +1,13 @@
+{
+  "name": "focus-srm",
+  "private": true,
+  "packageManager": "pnpm@9.15.0",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "api:dev": "pnpm --filter api start:dev",
+    "api:build": "pnpm --filter api build",
+    "api:test": "pnpm --filter api test",
+    "api:migrate": "pnpm --filter api prisma:deploy",
+    "api:seed": "pnpm --filter api seed"
+  }
+}
